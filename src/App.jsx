@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Header from './components/Header.jsx'
+import ProductsPage from './pages/ProductsPage.jsx'
 
 function App() {
   return (
@@ -8,7 +9,7 @@ function App() {
       <main className="content">
         <Routes>
           <Route path="/" element={<Navigate to="/products" replace />} />
-          <Route path="/products" element={<h1>Список продуктов</h1>} />
+          <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/create" element={<h1>Создание продукта</h1>} />
           <Route path="/products/:id" element={<h1>Страница продукта</h1>} />
           <Route path="/products/:id/edit" element={<h1>Редактирование</h1>} />
