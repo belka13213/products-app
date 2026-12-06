@@ -101,3 +101,34 @@ button {
   border: 1px solid #ddd;
   border-radius: 8px;
 }
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form input:not([type='checkbox']),
+.form textarea {
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+}

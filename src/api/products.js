@@ -18,3 +18,11 @@ export async function getProducts(limit) {
 export function getProduct(id) {
   return request(`${BASE_URL}/${id}`)
 }
+
+export function addProduct(product) {
+  return request(`${BASE_URL}/add`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(product),
+  })
+}
