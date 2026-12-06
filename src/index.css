@@ -132,3 +132,41 @@ button {
   color: #dc2626;
   font-size: 14px;
 }
+.danger {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.delete-button {
+  margin-top: 24px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal {
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  max-width: 360px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

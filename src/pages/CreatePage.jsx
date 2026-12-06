@@ -15,7 +15,7 @@ function CreatePage() {
       createdAt: new Date().toISOString(),
     })
 
-    navigate('/products')
+    navigate('/products', { state: { tab: 'created' } })
   }
 
   return (

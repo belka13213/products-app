@@ -1,56 +1,64 @@
-import { useEffect, useState } from 'react'
-import { getProducts } from '../api/products.js'
-import ProductCard from '../components/ProductCard.jsx'
-
-const LIMITS = [8, 16, 20]
+import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { deleteProduct } from '../api/products.js'
+import ApiProductsList from '../components/ApiProductsList.jsx'
+import CreatedProductsTable from '../components/CreatedProductsTable.jsx'
+import { deleteCreatedProduct, getCreatedProducts } from '../utils/storage.js'
 
 function ProductsPage() {
-  const [limit, setLimit] = useState(8)
-  const [result, setResult] = useState({ limit: null, products: [], error: '' })
-  const isLoading = result.limit !== limit
+  const location = useLocation()
+  const [tab, setTab] = useState(location.state?.tab || 'api')
+  const [onlyPublished, setOnlyPublished] = useState(false)
+  const [createdProducts, setCreatedProducts] = useState(getCreatedProducts)
 
-  useEffect(() => {
-    let ignore = false
+  async function handleDelete(id) {
+    await deleteProduct()
+    deleteCreatedProduct(id)
+    setCreatedProducts(getCreatedProducts())
+  }
 
-    getProducts(limit)
-      .then((products) => {
-        if (!ignore) setResult({ limit, products, error: '' })
-      })
-      .catch(() => {
-        if (!ignore) {
-          setResult({ limit, products: [], error: 'Ошибка загрузки' })
-        }
-      })
-
-    return () => {
-      ignore = true
-    }
-  }, [limit])
+  const visibleProducts = onlyPublished
+    ? createdProducts.filter((product) => product.published)
+    : createdProducts
 
   return (
     <>
-      <h1>Список продуктов</h1>
+      <h1>Продукты</h1>
 
-      <div className="limits">
-        {LIMITS.map((value) => (
-          <button
-            key={value}
-            className={value === limit ? 'selected' : ''}
-            onClick={() => setLimit(value)}
-          >
-            {value} продуктов
-          </button>
-        ))}
+      <div className="tabs">
+        <button
+          className={tab === 'api' ? 'selected' : ''}
+          onClick={() => setTab('api')}
+        >
+          Из API
+        </button>
+        <button
+          className={tab === 'created' ? 'selected' : ''}
+          onClick={() => setTab('created')}
+        >
+          Созданные
+        </button>
+
+        {tab === 'created' && (
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={onlyPublished}
+              onChange={(event) => setOnlyPublished(event.target.checked)}
+            />
+            Только опубликованные
+          </label>
+        )}
       </div>
 
-      {isLoading && <p>Загрузка...</p>}
-      {!isLoading && result.error && <p>{result.error}</p>}
-
-      <div className="grid">
-        {result.products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {tab === 'api' ? (
+        <ApiProductsList />
+      ) : (
+        <CreatedProductsTable
+          products={visibleProducts}
+          onDelete={handleDelete}
+        />
+      )}
     </>
   )
 }

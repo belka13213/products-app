@@ -15,3 +15,21 @@ export function saveCreatedProducts(products) {
 export function addCreatedProduct(product) {
   saveCreatedProducts([...getCreatedProducts(), product])
 }
+
+export function getCreatedProduct(id) {
+  return getCreatedProducts().find((product) => product.id === id)
+}
+
+export function updateCreatedProduct(id, values) {
+  saveCreatedProducts(
+    getCreatedProducts().map((product) =>
+      product.id === id ? { ...product, ...values } : product,
+    ),
+  )
+}
+
+export function deleteCreatedProduct(id) {
+  saveCreatedProducts(
+    getCreatedProducts().filter((product) => product.id !== id),
+  )
+}

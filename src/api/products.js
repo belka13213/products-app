@@ -1,4 +1,5 @@
 const BASE_URL = 'https://dummyjson.com/products'
+const FAKE_ID = 1
 
 async function request(url, options) {
   const response = await fetch(url, options)
@@ -25,4 +26,16 @@ export function addProduct(product) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(product),
   })
+}
+
+export function updateProduct(product) {
+  return request(`${BASE_URL}/${FAKE_ID}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(product),
+  })
+}
+
+export function deleteProduct() {
+  return request(`${BASE_URL}/${FAKE_ID}`, { method: 'DELETE' })
 }
