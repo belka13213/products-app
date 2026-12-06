@@ -75,3 +75,29 @@ button {
   height: 180px;
   object-fit: contain;
 }
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 16px 0;
+}
+
+.details img {
+  width: 320px;
+  max-width: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.details > div {
+  flex: 1;
+  min-width: 260px;
+}
+
+.review {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}

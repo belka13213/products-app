@@ -1,12 +1,20 @@
 const BASE_URL = 'https://dummyjson.com/products'
 
-export async function getProducts(limit) {
-  const response = await fetch(`${BASE_URL}?limit=${limit}`)
+async function request(url, options) {
+  const response = await fetch(url, options)
 
   if (!response.ok) {
-    throw new Error('Не удалось загрузить продукты')
+    throw new Error('Ошибка запроса')
   }
 
-  const data = await response.json()
+  return response.json()
+}
+
+export async function getProducts(limit) {
+  const data = await request(`${BASE_URL}?limit=${limit}`)
   return data.products
+}
+
+export function getProduct(id) {
+  return request(`${BASE_URL}/${id}`)
 }
